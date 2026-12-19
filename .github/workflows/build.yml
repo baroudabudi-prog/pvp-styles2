@@ -5,7 +5,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o "pvp-styles-1.21.11-v2.4 (1) (1).zip" -d mod
+        with:
+          fetch-depth: 0
+      - name: Neueste Zip entpacken
+        run: |
+          f=$(git log --diff-filter=AM --name-only --pretty=format: -n 1 -- '*.zip' | grep -i '\.zip$' | head -n 1)
+          echo "Baue aus: $f"
+          unzip -o "$f" -d mod
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
